@@ -1,15 +1,15 @@
 {
-  "set": 18,
+  "set": 19,
   "setName": {
-    "ar": "المجموعة 18",
-    "en": "Set 18",
-    "ja": "セット18"
+    "ar": "جولة الألماس",
+    "en": "Prismatic Tour",
+    "ja": "プリズマティック・ツアー"
   },
-  "patch": "18.7",
+  "patch": "19.1",
   "updated": {
-    "ar": "باتش 18.7 + صفحة السيزون 19 (PBE)",
-    "en": "Patch 18.7 + Set 19 page (PBE)",
-    "ja": "パッチ18.7 + セット19ページ（PBE）"
+    "ar": "باتش 19.1 — إطلاق Prismatic Tour الرسمي",
+    "en": "Patch 19.1 — Prismatic Tour live",
+    "ja": "パッチ19.1 — Prismatic Tour正式リリース"
   },
   "source": "https://raw.communitydragon.org/latest/cdragon/tft/ar_ae.json"
 }
