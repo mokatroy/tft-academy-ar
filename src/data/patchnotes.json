@@ -1,21 +1,21 @@
 {
-  "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/tags/patch-notes/",
-  "set": 18,
-  "fetched": "2026-11-20",
+  "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+  "set": 19,
+  "fetched": "2026-12-02",
   "patches": [
     {
-      "slug": "18-7",
-      "label": "18.7",
-      "date": "2026-11-17",
+      "slug": "19-1",
+      "label": "19.1",
+      "date": "2026-12-01",
       "title": {
-        "ar": "معلومات التحديث 18.7 Teamfight Tactics",
-        "en": "Teamfight Tactics patch 18.7",
-        "ja": "チームファイト タクティクス パッチノート 18.7"
+        "ar": "معلومات التحديث 19.1 Teamfight Tactics — جولة الألماس",
+        "en": "Teamfight Tactics patch 19.1 — Prismatic Tour",
+        "ja": "チームファイト タクティクス パッチ19.1 — Prismatic Tour"
       },
       "desc": {
-        "ar": "آخر باتش للمجموعة 18 (Enchanted Wilds) قبل Prismatic Tour. دعم macOS، بافات واسعة، وتعديل traits.",
-        "en": "Final Set 18 (Enchanted Wilds) patch before Prismatic Tour. macOS support, wide buffs, and trait retunes.",
-        "ja": "Prismatic Tour前のセット18最終パッチ。macOS対応、幅広い強化と特性調整。"
+        "ar": "إطلاق المجموعة 19 (جولة الألماس): 94 بطلًا، عودة الـUnlockables، مهام تقدير اللاعبين، رجوع البينجز، وTour Collection.",
+        "en": "Launch of Set 19 (Prismatic Tour): 94 champions, Unlockables return, Player Appreciation Missions, Pings return, and Tour Collection.",
+        "ja": "セット19（Prismatic Tour）リリース。94体のチャンピオン、Unlockables復帰、プレイヤー感謝ミッション、Ping復帰、Tour Collection。"
       },
       "intro": null,
       "designers": [
@@ -23,245 +23,118 @@
         "Katie \"Riot Ukime\" Guo"
       ],
       "urls": {
-        "ar": "https://teamfighttactics.leagueoflegends.com/ar-ae/news/game-updates/teamfight-tactics-patch-18-7/",
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-7/",
-        "ja": "https://teamfighttactics.leagueoflegends.com/ja-jp/news/game-updates/teamfight-tactics-patch-18-7/"
+        "ar": "https://teamfighttactics.leagueoflegends.com/ar-ae/news/game-updates/teamfight-tactics-patch-19-1/",
+        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+        "ja": "https://teamfighttactics.leagueoflegends.com/ja-jp/news/game-updates/teamfight-tactics-patch-19-1/"
       },
       "sections": [
         {
-          "id": "macos",
+          "id": "launch",
           "title": {
-            "ar": "عودة دعم MacOS",
-            "en": "MACOS SUPPORT RETURNS",
-            "ja": "macOSサポート復帰"
+            "ar": "إطلاق Prismatic Tour",
+            "en": "PRISMATIC TOUR LAUNCH",
+            "ja": "PRISMATIC TOURリリース"
           },
           "commentary": null,
           "groups": [
             {
-              "title": {
-                "ar": "",
-                "en": "",
-                "ja": ""
-              },
+              "title": { "ar": "", "en": "", "ja": "" },
               "kind": "system",
               "commentary": null,
               "entries": [],
               "notes": [
                 {
-                  "ar": "دعم أصلي لأجهزة Apple M-series مع Retina.",
-                  "en": "Native support returns for Apple M-series with Retina.",
-                  "ja": "Apple Mシリーズでネイティブ対応が復帰。"
+                  "ar": "المجموعة الجديدة تضم 94 بطلًا عبر أكثر من 20 نوع موسيقي مع عودة ميكانيك Unlockables.",
+                  "en": "New set features 94 Champions across over 20 genres of music with the return of the Unlockable mechanic.",
+                  "ja": "94体のチャンピオンと20以上のジャンル、Unlockables復帰。"
+                },
+                {
+                  "ar": "مهام تقدير: لعب جمعة واحدة = 500 Treasure Tokens، 20 جمعة = Mythic Chibi عشوائي.",
+                  "en": "Appreciation Missions: 1 game = 500 Treasure Tokens, 20 games = random Mythic Chibi.",
+                  "ja": "感謝ミッション：1ゲーム=500 Treasure Tokens、20ゲーム=ランダムMythic Chibi。"
+                },
+                {
+                  "ar": "رجوع البينجز مع رؤية من يبينج في السكوربورد. إضافة Tour Collection.",
+                  "en": "Pings are back (see who is pinging). Introducing Tour Collection.",
+                  "ja": "Ping復帰。Tour Collection追加。"
                 }
               ]
             }
           ]
         },
         {
-          "id": "large-changes",
+          "id": "systems",
           "title": {
-            "ar": "تغييرات كبيرة",
-            "en": "LARGE CHANGES",
-            "ja": "大型変更"
+            "ar": "تغييرات الأنظمة",
+            "en": "SYSTEM CHANGES",
+            "ja": "システム変更"
           },
           "commentary": null,
           "groups": [
             {
-              "title": {
-                "ar": "الأنظمة",
-                "en": "Systems",
-                "ja": "システム"
-              },
+              "title": { "ar": "XP و PVE و Carousel", "en": "XP / PVE / Carousel", "ja": "XP / PVE / Carousel" },
               "kind": "system",
               "commentary": null,
               "entries": [
                 {
-                  "name": {
-                    "ar": "Reforgers",
-                    "en": "Reforgers",
-                    "ja": "Reforgers"
-                  },
-                  "change": "buff",
-                  "lines": [
-                    {
-                      "ar": "نظام طابور داخلي يمنع رجوع نفس الأيتم بعد إعادة الصياغة مباشرة.",
-                      "en": "Internal queue prevents reforging back into the same item on consecutive uses.",
-                      "ja": "連続使用で同じアイテムに戻りにくく。"
-                    }
-                  ],
-                  "ref": null
-                }
-              ],
-              "notes": []
-            },
-            {
-              "title": {
-                "ar": "الخصائص",
-                "en": "Traits",
-                "ja": "特性"
-              },
-              "kind": "trait",
-              "commentary": null,
-              "entries": [
-                {
-                  "name": {
-                    "ar": "Elderwood",
-                    "en": "Elderwood",
-                    "ja": "Elderwood"
-                  },
+                  "name": { "ar": "XP 7→8", "en": "XP 7 to 8", "ja": "XP 7→8" },
                   "change": "nerf",
-                  "lines": [
-                    {
-                      "ar": "بونص HP للشجرة على 5 Elderwood انخفض.",
-                      "en": "5 Elderwood bonus tree HP reduced.",
-                      "ja": "5 Elderwoodの樹HPボーナス減少。"
-                    }
-                  ],
+                  "lines": [{ "ar": "تكلفة XP من 7 إلى 8 عادت إلى 60.", "en": "XP cost from level 7 to 8: 56 → 60.", "ja": "レベル7→8のXPコストが60に戻る。" }],
                   "ref": null
                 },
                 {
-                  "name": {
-                    "ar": "Riftbeast",
-                    "en": "Riftbeast",
-                    "ja": "Riftbeast"
-                  },
+                  "name": { "ar": "Carousel", "en": "Carousel", "ja": "Carousel" },
                   "change": "nerf",
-                  "lines": [
-                    {
-                      "ar": "AD/AP على 7 Riftbeast انخفض قليلًا.",
-                      "en": "7 Riftbeast AD/AP slightly reduced.",
-                      "ja": "7 RiftbeastのAD/APが微減。"
-                    }
-                  ],
-                  "ref": null
-                },
-                {
-                  "name": {
-                    "ar": "Sprykin",
-                    "en": "Sprykin",
-                    "ja": "Sprykin"
-                  },
-                  "change": "nerf",
-                  "lines": [
-                    {
-                      "ar": "بونصات الصحة وسرعة الهجوم والـ 7-piece انخفضت.",
-                      "en": "Bonus HP, AS, and 7-piece bonus trimmed.",
-                      "ja": "HP・AS・7ピースボーナス調整。"
-                    }
-                  ],
-                  "ref": null
-                },
-                {
-                  "name": {
-                    "ar": "Coven / Eclipse / Fae / Inferno / Primal",
-                    "en": "Coven / Eclipse / Fae / Inferno / Primal",
-                    "ja": "Coven / Eclipse / Fae / Inferno / Primal"
-                  },
-                  "change": "buff",
-                  "lines": [
-                    {
-                      "ar": "تعديلات باف على عدة verticals.",
-                      "en": "Buff retunes across several verticals.",
-                      "ja": "複数の縦特性が強化。"
-                    }
-                  ],
+                  "lines": [{ "ar": "إزالة 2-cost و 3-cost carousels من المراحل المبكرة.", "en": "Stage 2 all 2-cost and Stage 3 all 3-cost carousels removed.", "ja": "序盤2の2コスト、序盤3の3コストCarouselを削除。" }],
                   "ref": null
                 }
               ],
               "notes": [
-                {
-                  "ar": "Ivern انضم لـ Elderwood، Kennen لـ Sprykin، وKrug أصبح Summoner.",
-                  "en": "Ivern joins Elderwood, Kennen joins Sprykin, Krug becomes a Summoner.",
-                  "ja": "IvernがElderwood、KennenがSprykin、KrugがSummonerに。"
-                }
+                { "ar": "Training Dummy HP: 550 → 650. إزالة 1-component openers من stage 1.", "en": "Training Dummy HP 550 → 650. Removed 1-component openers from stage 1 minions.", "ja": "ダミーHP 550→650。序盤1の1コンポーネントオープナーを削除。" }
               ]
-            },
-            {
-              "title": {
-                "ar": "الوحدات",
-                "en": "Units",
-                "ja": "ユニット"
-              },
-              "kind": "unit",
-              "commentary": null,
-              "entries": [
-                {
-                  "name": {
-                    "ar": "Cinderling / Pebbles",
-                    "en": "Cinderling / Pebbles",
-                    "ja": "Cinderling / Pebbles"
-                  },
-                  "change": "buff",
-                  "lines": [
-                    {
-                      "ar": "باف reroll — رجوع خطوط 1-cost قوية.",
-                      "en": "Reroll buffs — strong 1-cost lines return.",
-                      "ja": "リロール強化。"
-                    }
-                  ],
-                  "ref": null
-                },
-                {
-                  "name": {
-                    "ar": "Kobuko / Leona / Kayle / Teemo / Aphelios / Kha'Zix",
-                    "en": "Kobuko / Leona / Kayle / Teemo / Aphelios / Kha'Zix",
-                    "ja": "Kobuko / Leona / Kayle / Teemo / Aphelios / Kha'Zix"
-                  },
-                  "change": "buff",
-                  "lines": [
-                    {
-                      "ar": "بافات على أرقام القدرة.",
-                      "en": "Ability number buffs.",
-                      "ja": "スキル数値強化。"
-                    }
-                  ],
-                  "ref": null
-                },
-                {
-                  "name": {
-                    "ar": "Deepwood Protector",
-                    "en": "Deepwood Protector",
-                    "ja": "Deepwood Protector"
-                  },
-                  "change": "nerf",
-                  "lines": [
-                    {
-                      "ar": "صحة وشفاء أقل.",
-                      "en": "Lower health and heal.",
-                      "ja": "体力と回復が減少。"
-                    }
-                  ],
-                  "ref": null
-                }
-              ],
-              "notes": []
             }
           ]
         },
         {
-          "id": "performance",
+          "id": "items",
           "title": {
-            "ar": "تحسينات الأداء والإعدادات التلقائية",
-            "en": "PERFORMANCE IMPROVEMENTS AND AUTO SETTINGS",
-            "ja": "パフォーマンスと自動設定"
+            "ar": "تعديلات العناصر",
+            "en": "ITEM CHANGES",
+            "ja": "アイテム変更"
           },
           "commentary": null,
           "groups": [
             {
-              "title": {
-                "ar": "",
-                "en": "",
-                "ja": ""
-              },
-              "kind": "system",
+              "title": { "ar": "عناصر أساسية", "en": "Core items", "ja": "コアアイテム" },
+              "kind": "item",
               "commentary": null,
-              "entries": [],
-              "notes": [
+              "entries": [
                 {
-                  "ar": "إعداد Auto جديد يختار الجودة والدقة وحدود الإطارات حسب الجهاز.",
-                  "en": "New Auto setting picks quality, resolution, and frame limits per device.",
-                  "ja": "端末に応じたAuto設定が追加。"
+                  "name": { "ar": "Bloodthirster", "en": "Bloodthirster", "ja": "Bloodthirster" },
+                  "change": "buff",
+                  "lines": [{ "ar": "يمنح 15% Omnivamp إضافي بعد تفعيل الدرع. AD/AP انخفض قليلًا.", "en": "Additional 15% Omnivamp after shield. AD/AP slightly reduced.", "ja": "シールド後に15% Omnivamp追加。AD/AP微減。" }],
+                  "ref": null
+                },
+                {
+                  "name": { "ar": "Blue Buff", "en": "Blue Buff", "ja": "Blue Buff" },
+                  "change": "buff",
+                  "lines": [{ "ar": "يمنح 10 mana في بداية القتال. Mana Regen زاد.", "en": "Grants 10 mana at combat start. Mana Regen increased.", "ja": "戦闘開始時に10マナ付与。マナ回復増加。" }],
+                  "ref": null
+                },
+                {
+                  "name": { "ar": "Deathblade / Rabadon's", "en": "Deathblade / Rabadon's", "ja": "Deathblade / Rabadon's" },
+                  "change": "buff",
+                  "lines": [{ "ar": "يمنحان الآن 15% AD/AP إضافي من كل المصادر.", "en": "Now grant additional 15% AD/AP from all sources.", "ja": "全源泉から15% AD/AP追加。" }],
+                  "ref": null
+                },
+                {
+                  "name": { "ar": "Titan's Resolve", "en": "Titan's Resolve", "ja": "Titan's Resolve" },
+                  "change": "buff",
+                  "lines": [{ "ar": "يمنح 15% bonus HP بدلاً من Damage Amp.", "en": "Now grants 15% bonus HP instead of Damage Amp.", "ja": "Damage Ampの代わりに15% bonus HP。" }],
+                  "ref": null
                 }
-              ]
+              ],
+              "notes": []
             }
           ]
         }
