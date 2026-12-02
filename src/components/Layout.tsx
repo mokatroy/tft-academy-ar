@@ -21,7 +21,7 @@ export function Layout() {
     { to: '/items', label: t({ ar: 'العناصر', en: 'Items', ja: 'アイテム' }) },
     { to: '/traits', label: t({ ar: 'الخواص', en: 'Traits', ja: '特性' }) },
     { to: '/patch', label: t({ ar: 'الباتش', en: 'Patch', ja: 'パッチ' }) },
-    { to: '/set-19', label: t({ ar: 'السيزون 19', en: 'Set 19', ja: 'セット19' }) },
+    // /set-19 hidden — Set 19 is now the main content
   ];
 
   // Dev-only convenience: show a download link for the source archive when the
