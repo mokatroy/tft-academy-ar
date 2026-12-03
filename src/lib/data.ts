@@ -136,7 +136,7 @@ export const costColors: Record<number, string> = {
 export function costLabel(cost: number, locale: 'ar' | 'en' | 'ja' = 'en'): string {
   if (locale === 'ar') return `${cost} ${cost === 1 ? 'ذهبة' : 'ذهب'}`;
   if (locale === 'ja') return `${cost} コスト`;
-  return `${cost} ${cost === 1 ? 'gold' : 'gold'}`;
+  return `${cost} gold`;
 }
 
 export interface CompTrait {
@@ -203,13 +203,8 @@ export function compPower(comp: Comp): number {
   return weights[comp.tier];
 }
 
+/** Plain-text trait description for tooltips (no HTML / template tags). */
 export function formatTraitDescription(trait: Trait, locale: 'ar' | 'en' | 'ja' = 'en'): string {
-  let text = trait.desc[locale] || trait.desc.en || '';
-  text = text.split('\\n').join(' ');
-  text = text.replace(new RegExp('<br\\s*/?>', 'gi'), ' ');
-  text = text.replace(new RegExp('</?row>', 'gi'), ' ');
-  text = text.replace(new RegExp('<[^>]+>', 'g'), '');
-  text = text.replace(new RegExp('@[^@]+@', 'g'), '');
-  text = text.replace(new RegExp('\\s+', 'g'), ' ');
-  return text.trim();
+  const raw = trait.desc[locale] || trait.desc.en || '';
+  return raw.split('<').join(' ').split('>').join(' ').trim();
 }
