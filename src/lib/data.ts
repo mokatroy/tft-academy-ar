@@ -204,12 +204,12 @@ export function compPower(comp: Comp): number {
 }
 
 export function formatTraitDescription(trait: Trait, locale: 'ar' | 'en' | 'ja' = 'en'): string {
-  return (trait.desc[locale] || trait.desc.en || '')
-    .replace(/\\n/g, ' ')
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<\/?row>/gi, ' ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/@[^@]+@/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  let text = trait.desc[locale] || trait.desc.en || '';
+  text = text.split('\\n').join(' ');
+  text = text.replace(new RegExp('<br\\s*/?>', 'gi'), ' ');
+  text = text.replace(new RegExp('</?row>', 'gi'), ' ');
+  text = text.replace(new RegExp('<[^>]+>', 'g'), '');
+  text = text.replace(new RegExp('@[^@]+@', 'g'), '');
+  text = text.replace(new RegExp('\\s+', 'g'), ' ');
+  return text.trim();
 }
