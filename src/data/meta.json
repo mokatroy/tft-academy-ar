@@ -7,9 +7,9 @@
   },
   "patch": "19.1",
   "updated": {
-    "ar": "باتش 19.1 — إطلاق Prismatic Tour الرسمي",
-    "en": "Patch 19.1 — Prismatic Tour live",
-    "ja": "パッチ19.1 — Prismatic Tour正式リリース"
+    "ar": "باتش 19.1 — بيانات Prismatic Tour (أبطال، خواص، عناصر)",
+    "en": "Patch 19.1 — Prismatic Tour data (champs, traits, items)",
+    "ja": "パッチ19.1 — Prismatic Tourデータ（チャンピオン・特性・アイテム）"
   },
   "source": "https://raw.communitydragon.org/latest/cdragon/tft/ar_ae.json"
 }
