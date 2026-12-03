@@ -86,9 +86,9 @@ export function Champions() {
           <h1 className="section-title">{t({ ar: 'الأبطال', en: 'Champions', ja: 'チャンピオン' })}</h1>
           <p className="section-sub">
             {t({
-              ar: 'كل أبطال المجموعة 18 مع الخواص والقدرات والعناصر المقترحة',
-              en: 'All Set 18 champions with traits, abilities and suggested items',
-              ja: 'セット18の全チャンピオン。特性、アビリティ、おすすめアイテム付き',
+              ar: 'كل أبطال Prismatic Tour (المجموعة 19) مع الخواص والقدرات',
+              en: 'All Prismatic Tour (Set 19) champions with traits and abilities',
+              ja: 'プリズマティック・ツアー（セット19）の全チャンピオン。特性とアビリティ付き',
             })}
           </p>
         </div>
@@ -112,7 +112,7 @@ export function Champions() {
           <button className={`filter-chip ${cost === null ? 'active' : ''}`} onClick={() => setCost(null)}>
             {t({ ar: 'كل التكاليف', en: 'All costs', ja: '全コスト' })}
           </button>
-          {[1, 2, 3, 4, 5].map((value) => (
+          {[1, 2, 3, 4, 5, 7].map((value) => (
             <button
               key={value}
               className={`filter-chip ${cost === value ? 'active' : ''}`}
@@ -218,13 +218,6 @@ export function Champions() {
               <p className="ability-desc">
                 {formatGameText(t(champion.ability.desc), undefined, champion.ability.variables, 1, '…', locale) ||
                   t({ ar: 'وصف القدرة غير متوفر.', en: 'Ability description unavailable.', ja: 'アビリティ説明はありません。' })}
-              </p>
-              <p className="ability-note">
-                {t({
-                  ar: 'تظهر قيم القدرة داخل اللعبة وتتغير حسب مستوى النجوم.',
-                  en: 'Ability values appear in-game and scale with star level.',
-                  ja: 'アビリティの数値はゲーム内に表示され、星レベルで変化します。',
-                })}
               </p>
             </div>
 
