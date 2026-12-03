@@ -1,15 +1,9 @@
-import championsJson from '../data/champions.json';
-import championsExtraJson from '../data/championsExtra.json';
-import traitsJson from '../data/traits.json';
-import itemsJson from '../data/items.json';
-import itemsExtraJson from '../data/itemsExtra.json';
-import augmentsJson from '../data/augments.json';
-import augmentsExtraJson from '../data/augmentsExtra.json';
 import metaJson from '../data/meta.json';
 import patchNotesJson from '../data/patchnotes.json';
 import { comps as curatedComps, tierOrder } from '../data/comps';
 import { academyComps } from '../data/compsAcademy';
 import tierOverridesJson from '../data/tierOverrides.json';
+import { set19Champions, set19Traits, set19Items } from './set19';
 import type {
   Augment,
   Champion,
@@ -20,19 +14,60 @@ import type {
   PatchNotesData,
   Tier,
   Trait,
+  TraitEffect,
 } from './types';
 import { breakpoints } from './format';
 
-/** Dedupe by id, keeping the base dataset entry when a guide adds the same object again. */
-function mergeById<T extends { id: string }>(base: T[], extra: T[]): T[] {
-  const merged = new Map<string, T>();
-  for (const entry of [...base, ...extra]) if (!merged.has(entry.id)) merged.set(entry.id, entry);
-  return [...merged.values()];
-}
+/** Set 19 Prismatic Tour champions (live). */
+export const champions: Champion[] = set19Champions.map((c) => ({
+  id: c.id,
+  name: c.name,
+  cost: c.cost as Champion['cost'],
+  traits: c.traits,
+  icon: c.icon,
+  ability: {
+    name: c.ability.name,
+    desc: c.ability.desc,
+    variables: [],
+  },
+  stats: {
+    hp: c.stats.hp ?? undefined,
+    damage: c.stats.damage ?? undefined,
+    attackSpeed: c.stats.attackSpeed ?? undefined,
+    armor: c.stats.armor ?? undefined,
+    magicResist: c.stats.magicResist ?? undefined,
+    range: c.stats.range ?? undefined,
+  },
+  role: c.role,
+}));
 
-export const champions = mergeById(championsJson as Champion[], championsExtraJson as Champion[]);
-export const traits = traitsJson as Trait[];
-export const items = mergeById(itemsJson as unknown as Item[], itemsExtraJson as unknown as Item[]);
+/** Set 19 traits. */
+export const traits: Trait[] = set19Traits.map((t) => {
+  const effects: TraitEffect[] = t.breakpoints.map((bp, i) => ({
+    minUnits: bp,
+    maxUnits: i + 1 < t.breakpoints.length ? t.breakpoints[i + 1]! - 1 : null,
+    style: i + 1,
+    variables: {},
+  }));
+  return {
+    id: t.id,
+    name: t.name,
+    desc: t.desc,
+    effects,
+  };
+});
+
+/** Set 19 components + completed items. */
+export const items: Item[] = set19Items.map((it) => ({
+  id: it.id,
+  name: it.name,
+  desc: it.desc,
+  icon: it.icon,
+  components: [],
+  effects: (it.stats ?? {}) as Record<string, number | null | undefined>,
+  kind: it.type === 'components' ? 'component' : 'completed',
+}));
+
 /** Curated comps plus Academy comps; tierOverrides.json is the live meta source of truth. */
 const tierOverrides = tierOverridesJson as Record<string, Tier>;
 export const comps: Comp[] = [...curatedComps, ...academyComps].map((comp) => {
@@ -40,7 +75,7 @@ export const comps: Comp[] = [...curatedComps, ...academyComps].map((comp) => {
   return tier && tier !== comp.tier ? { ...comp, tier } : comp;
 });
 export { tierOrder };
-export const augments = mergeById(augmentsJson as Augment[], augmentsExtraJson as Augment[]);
+export const augments: Augment[] = [];
 export const meta = metaJson as {
   set: number;
   setName: Localized;
@@ -51,7 +86,7 @@ export const meta = metaJson as {
 export const patchNotes = patchNotesJson as unknown as PatchNotesData;
 
 export const championMap = new Map(champions.map((champion) => [champion.id, champion]));
-/** Traits are keyed by stable id (DA_18_Elderwood). */
+/** Traits are keyed by stable id. */
 export const traitMap = new Map(traits.map((trait) => [trait.id, trait]));
 export const itemMap = new Map(items.map((item) => [item.id, item]));
 export const augmentMap = new Map(augments.map((augment) => [augment.id, augment]));
@@ -90,6 +125,7 @@ export const tierStyles: Record<Tier, { color: string; glow: string; label: Loca
 };
 
 export const costColors: Record<number, string> = {
+  7: '#ff6b9d',
   1: '#9aa4b2',
   2: '#3fbf7f',
   3: '#3b9ae1',
@@ -170,10 +206,10 @@ export function compPower(comp: Comp): number {
 export function formatTraitDescription(trait: Trait, locale: 'ar' | 'en' | 'ja' = 'en'): string {
   return (trait.desc[locale] || trait.desc.en || '')
     .replace(/\\n/g, ' ')
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<\/?row>/gi, ' ')
+    .replace(/<br\\s*\\/?>/gi, ' ')
+    .replace(/<\\/?row>/gi, ' ')
     .replace(/<[^>]+>/g, '')
     .replace(/@[^@]+@/g, '')
-    .replace(/\s+/g, ' ')
+    .replace(/\\s+/g, ' ')
     .trim();
 }
