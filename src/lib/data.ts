@@ -206,10 +206,10 @@ export function compPower(comp: Comp): number {
 export function formatTraitDescription(trait: Trait, locale: 'ar' | 'en' | 'ja' = 'en'): string {
   return (trait.desc[locale] || trait.desc.en || '')
     .replace(/\\n/g, ' ')
-    .replace(/<br\\s*\\/?>/gi, ' ')
-    .replace(/<\\/?row>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/?row>/gi, ' ')
     .replace(/<[^>]+>/g, '')
     .replace(/@[^@]+@/g, '')
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
