@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Coins, Search, Share2, Sparkles, Swords, Trash2, Users, X } from 'lucide-react';
+import { Check, Coins, Search, Share2, Sparkles, Swords, Trash2, Users } from 'lucide-react';
 import { position } from '../components/Board';
 import { Portrait } from '../components/Portrait';
 import {
   champions,
   championMap,
   compMap,
-  comps,
   compTraits,
   costColors,
   itemMap,
@@ -25,7 +24,6 @@ const STORAGE_KEY = 'moka-builder-v1';
 const championIndex = new Map(champions.map((champion, index) => [champion.id, index]));
 const itemIndex = new Map(items.map((item, index) => [item.id, index]));
 
-/** Compact, URL-safe board encoding: [champ,row,col,star,item…];[...] → base64url. */
 function encodeBoard(units: CompUnit[]): string {
   const payload = units
     .map((unit) => {
@@ -113,7 +111,7 @@ export function Builder() {
           if (stored) return stored;
         }
       } catch {
-        /* corrupted storage — start fresh */
+        /* ignore */
       }
     }
     return [];
@@ -145,7 +143,7 @@ export function Builder() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
     } catch {
-      /* storage unavailable — ignore */
+      /* ignore */
     }
   }, [units]);
 
@@ -160,13 +158,8 @@ export function Builder() {
   }, [t]);
 
   const selectedUnit = selected ? units.find((unit) => unit.champion === selected) : undefined;
-
   const traitList = compTraits({ units });
-  const activeTraits = traitList.filter((entry) => entry.active);
-  const totalCost = units.reduce(
-    (sum, unit) => sum + (championMap.get(unit.champion)?.cost ?? 0),
-    0,
-  );
+  const totalCost = units.reduce((sum, unit) => sum + (championMap.get(unit.champion)?.cost ?? 0), 0);
 
   const pool = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -176,14 +169,10 @@ export function Builder() {
       .filter((champion) => (traitFilter ? champion.traits.includes(traitFilter) : true))
       .filter((champion) =>
         normalized
-          ? `${t(champion.name)} ${champion.traits.map(traitName).join(' ')}`
-              .toLowerCase()
-              .includes(normalized)
+          ? `${t(champion.name)} ${champion.traits.map(traitName).join(' ')}`.toLowerCase().includes(normalized)
           : true,
       )
-      .sort(
-        (a, b) => a.cost - b.cost || t(a.name).localeCompare(t(b.name), locale),
-      );
+      .sort((a, b) => a.cost - b.cost || t(a.name).localeCompare(t(b.name), locale));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, costFilter, traitFilter, t, locale]);
 
@@ -209,7 +198,13 @@ export function Builder() {
         }
       }
     }
-    setNotice(t({ ar: 'اللوح ممتلئ — احذف وحدة أولًا.', en: 'Board is full — remove a unit first.', ja: '盤面がいっぱいです。先にユニットを外してください。' }));
+    setNotice(
+      t({
+        ar: 'اللوح ممتلئ — احذف وحدة أولًا.',
+        en: 'Board is full — remove a unit first.',
+        ja: '盤面がいっぱいです。先にユニットを外してください。',
+      }),
+    );
   };
 
   const onCellClick = (row: number, col: number) => {
@@ -233,7 +228,13 @@ export function Builder() {
     if (!selectedUnit) return;
     const has = selectedUnit.items.includes(itemId);
     if (!has && selectedUnit.items.length >= 3) {
-      setNotice(t({ ar: 'كل وحدة تحمل 3 عناصر كحد أقصى.', en: 'Each unit holds a maximum of 3 items.', ja: 'ユニットは最大3個のアイテムを装備できます。' }));
+      setNotice(
+        t({
+          ar: 'كل وحدة تحمل 3 عناصر كحد أقصى.',
+          en: 'Each unit holds a maximum of 3 items.',
+          ja: 'ユニットは最大3個のアイテムを装備できます。',
+        }),
+      );
       return;
     }
     setUnits((prev) =>
@@ -241,9 +242,7 @@ export function Builder() {
         unit.champion === selectedUnit.champion
           ? {
               ...unit,
-              items: has
-                ? unit.items.filter((id) => id !== itemId)
-                : [...unit.items, itemId],
+              items: has ? unit.items.filter((id) => id !== itemId) : [...unit.items, itemId],
             }
           : unit,
       ),
@@ -259,15 +258,6 @@ export function Builder() {
 
   const clearBoard = () => {
     setUnits([]);
-    setSelected(null);
-    setItemPicker(false);
-    setShareUrl(null);
-  };
-
-  const loadComp = (slug: string) => {
-    const comp = compMap.get(slug);
-    if (!comp) return;
-    setUnits(comp.units.map((unit) => ({ ...unit, items: [...unit.items] })));
     setSelected(null);
     setItemPicker(false);
     setShareUrl(null);
@@ -319,12 +309,10 @@ export function Builder() {
     <div className="fade-in">
       <div className="section-head">
         <div>
-          <h1 className="section-title">
-            {t({ ar: 'منشئ الكومبوهات', en: 'Comp builder', ja: '構成ビルダー' })}
-          </h1>
+          <h1 className="section-title">{t({ ar: 'منشئ الكومبوهات', en: 'Comp builder', ja: '構成ビルダー' })}</h1>
           <p className="section-sub">
             {t({
-              ar: 'ابنِ كومبك الخاص أو جرّب تشكيلات جديدة: اختر الأبطال، رتّبهم على اللوح، وزّد العناصر والنجوم.',
+              ar: 'ابنِ كومبك الخاص: اختر الأبطال، رتّبهم على اللوح، وزّد العناصر والنجوم.',
               en: 'Build your own comp: pick champions, place them on the hex grid, add items and stars.',
               ja: '独自の構成を作り、チャンピオンを選び、ヘックスに配置し、アイテムと星を設定。',
             })}
@@ -356,10 +344,7 @@ export function Builder() {
           </label>
 
           <div className="filter-group">
-            <button
-              className={`filter-chip ${costFilter === null ? 'active' : ''}`}
-              onClick={() => setCostFilter(null)}
-            >
+            <button className={`filter-chip ${costFilter === null ? 'active' : ''}`} onClick={() => setCostFilter(null)}>
               {t({ ar: 'الكل', en: 'All', ja: 'すべて' })}
             </button>
             {[1, 2, 3, 4, 5, 7].map((value) => (
@@ -483,14 +468,10 @@ export function Builder() {
                       style={
                         {
                           '--cost-color':
-                            {
-                              1: '#6b7789',
-                              2: '#3fbf7f',
-                              3: '#3b9ae1',
-                              4: '#b45cf0',
-                              5: '#f0b232',
-                              7: '#ff6b9d',
-                            }[champion.cost] ?? '#2c3a52',
+                            ({ 1: '#6b7789', 2: '#3fbf7f', 3: '#3b9ae1', 4: '#b45cf0', 5: '#f0b232', 7: '#ff6b9d' } as Record<
+                              number,
+                              string
+                            >)[champion.cost] ?? '#2c3a52',
                         } as CSSProperties
                       }
                     >
@@ -501,9 +482,7 @@ export function Builder() {
                       <span className="hex-items">
                         {unit.items.map((itemId) => {
                           const item = itemMap.get(itemId);
-                          return item?.icon ? (
-                            <img key={itemId} src={item.icon} alt="" loading="lazy" />
-                          ) : null;
+                          return item?.icon ? <img key={itemId} src={item.icon} alt="" loading="lazy" /> : null;
                         })}
                       </span>
                     )}
@@ -521,11 +500,7 @@ export function Builder() {
             <div className="trait-list">
               {traitList.length === 0 ? (
                 <p className="empty-state" style={{ padding: 12, fontSize: 12 }}>
-                  {t({
-                    ar: 'أضف أبطالًا لترى الخواص.',
-                    en: 'Add champions to see traits.',
-                    ja: 'チャンピオンを追加すると特性が表示されます。',
-                  })}
+                  {t({ ar: 'أضف أبطالًا لترى الخواص.', en: 'Add champions to see traits.', ja: 'チャンピオンを追加すると特性が表示されます。' })}
                 </p>
               ) : (
                 traitList.map((entry) => renderTrait(entry))
