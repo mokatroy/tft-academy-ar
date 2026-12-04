@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "id": "DA_PandorasItemsIIPlus",
+    "name": { "ar": "Pandora's Items II+", "en": "Pandora's Items II+", "ja": "Pandora's Items II+" },
+    "desc": { "ar": "Round start: items on your bench are randomized. Gain 2 random components and 4 gold.", "en": "Round start: items on your bench are randomized. Gain 2 random components and 4 gold.", "ja": "Round start: items on your bench are randomized. Gain 2 random components and 4 gold." },
+    "icon": "https://assets.tftacademy.com/augments/DA_PandorasItemsIIPlus.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_ThreeFourTime",
+    "name": { "ar": "3/4 Time", "en": "3/4 Time", "ja": "3/4 Time" },
+    "desc": { "ar": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds.", "en": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds.", "ja": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds." },
+    "icon": "https://assets.tftacademy.com/augments/DA_ThreeFourTime.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_FourFourTime",
+    "name": { "ar": "4/4 Time", "en": "4/4 Time", "ja": "4/4 Time" },
+    "desc": { "ar": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds.", "en": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds.", "ja": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds." },
+    "icon": "https://assets.tftacademy.com/augments/DA_FourFourTime.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_GainGoldPlus",
+    "name": { "ar": "Gain 28 Gold", "en": "Gain 28 Gold", "ja": "Gain 28 Gold" },
+    "desc": { "ar": "Gain 28 gold.", "en": "Gain 28 gold.", "ja": "Gain 28 gold." },
+    "icon": "https://assets.tftacademy.com/augments/DA_GainGoldPlus.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_PatientStudy",
+    "name": { "ar": "Patient Study", "en": "Patient Study", "ja": "Patient Study" },
+    "desc": { "ar": "After player combat, gain 2 XP if you won or 3 XP if you lost.", "en": "After player combat, gain 2 XP if you won or 3 XP if you lost.", "ja": "After player combat, gain 2 XP if you won or 3 XP if you lost." },
+    "icon": "https://assets.tftacademy.com/augments/DA_PatientStudy.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_RollingForDays",
+    "name": { "ar": "Rolling For Days", "en": "Rolling For Days", "ja": "Rolling For Days" },
+    "desc": { "ar": "Gain 10 free rerolls.", "en": "Gain 10 free rerolls.", "ja": "Gain 10 free rerolls." },
+    "icon": "https://assets.tftacademy.com/augments/DA_RollingForDays.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_EpicRolldown",
+    "name": { "ar": "Epic Rolldown", "en": "Epic Rolldown", "ja": "Epic Rolldown" },
+    "desc": { "ar": "Gain 12 free rerolls.", "en": "Gain 12 free rerolls.", "ja": "Gain 12 free rerolls." },
+    "icon": "https://assets.tftacademy.com/augments/DA_EpicRolldown.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_SoloLeveling",
+    "name": { "ar": "Solo Leveling", "en": "Solo Leveling", "ja": "Solo Leveling" },
+    "desc": { "ar": "Gain XP and help accelerate levels.", "en": "Gain XP and help accelerate levels.", "ja": "Gain XP and help accelerate levels." },
+    "icon": "https://assets.tftacademy.com/augments/DA_SoloLeveling.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_CelestialBlessingI",
+    "name": { "ar": "Celestial Blessing", "en": "Celestial Blessing", "ja": "Celestial Blessing" },
+    "desc": { "ar": "Your team gains Omnivamp. Excess healing becomes a shield.", "en": "Your team gains Omnivamp. Excess healing becomes a shield.", "ja": "Your team gains Omnivamp. Excess healing becomes a shield." },
+    "icon": "https://assets.tftacademy.com/augments/DA_CelestialBlessingI.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_CelestialBlessingII",
+    "name": { "ar": "Celestial Blessing II", "en": "Celestial Blessing II", "ja": "Celestial Blessing II" },
+    "desc": { "ar": "Your team gains Omnivamp. Excess healing becomes a shield.", "en": "Your team gains Omnivamp. Excess healing becomes a shield.", "ja": "Your team gains Omnivamp. Excess healing becomes a shield." },
+    "icon": "https://assets.tftacademy.com/augments/DA_CelestialBlessingII.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_CelestialBlessingIII",
+    "name": { "ar": "Celestial Blessing III", "en": "Celestial Blessing III", "ja": "Celestial Blessing III" },
+    "desc": { "ar": "Your team gains high Omnivamp. Excess healing becomes a large shield.", "en": "Your team gains high Omnivamp. Excess healing becomes a large shield.", "ja": "Your team gains high Omnivamp. Excess healing becomes a large shield." },
+    "icon": "https://assets.tftacademy.com/augments/DA_CelestialBlessingIII.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_MagicRoll",
+    "name": { "ar": "Magic Roll", "en": "Magic Roll", "ja": "Magic Roll" },
+    "desc": { "ar": "Roll 3 dice. Gain rewards based on their total.", "en": "Roll 3 dice. Gain rewards based on their total.", "ja": "Roll 3 dice. Gain rewards based on their total." },
+    "icon": "https://assets.tftacademy.com/augments/DA_MagicRoll.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_SlightlyMagicRoll",
+    "name": { "ar": "Slightly Magic Roll", "en": "Slightly Magic Roll", "ja": "Slightly Magic Roll" },
+    "desc": { "ar": "Roll a die. Gain rewards based on the number rolled.", "en": "Roll a die. Gain rewards based on the number rolled.", "ja": "Roll a die. Gain rewards based on the number rolled." },
+    "icon": "https://assets.tftacademy.com/augments/DA_SlightlyMagicRoll.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_CapitalGainsII",
+    "name": { "ar": "Capital Gains II", "en": "Capital Gains II", "ja": "Capital Gains II" },
+    "desc": { "ar": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now.", "en": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now.", "ja": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now." },
+    "icon": "https://assets.tftacademy.com/augments/DA_CapitalGainsII.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_TimeSkip",
+    "name": { "ar": "Time Skip", "en": "Time Skip", "ja": "Time Skip" },
+    "desc": { "ar": "Disable your Shop for the next 3 rounds. Then gain 32 XP.", "en": "Disable your Shop for the next 3 rounds. Then gain 32 XP.", "ja": "Disable your Shop for the next 3 rounds. Then gain 32 XP." },
+    "icon": "https://assets.tftacademy.com/augments/DA_TimeSkip.webp",
+    "effects": {}
+  },
+  {
+    "id": "DA_JeweledLotus_II",
+    "name": { "ar": "Jeweled Lotus II", "en": "Jeweled Lotus II", "ja": "Jeweled Lotus II" },
+    "desc": { "ar": "Your team gains Critical Strike Chance, Critical Strike Damage, and Precision.", "en": "Your team gains Critical Strike Chance, Critical Strike Damage, and Precision.", "ja": "Your team gains Critical Strike Chance, Critical Strike Damage, and Precision." },
+    "icon": "https://assets.tftacademy.com/augments/DA_JeweledLotus_II.webp",
+    "effects": {}
+  }
+]
