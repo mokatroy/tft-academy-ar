@@ -92,5 +92,5 @@ export function Board({ comp }: { comp: Comp }) {
 }
 
 function costVar(cost: number): string {
-  return { 1: '#6b7789', 2: '#3fbf7f', 3: '#3b9ae1', 4: '#b45cf0', 5: '#f0b232' }[cost] ?? '#2c3a52';
+  return { 1: '#6b7789', 2: '#3fbf7f', 3: '#3b9ae1', 4: '#b45cf0', 5: '#f0b232', 7: '#ff6b9d' }[cost] ?? '#2c3a52';
 }
