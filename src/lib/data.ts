@@ -3,6 +3,7 @@ import patchNotesJson from '../data/patchnotes.json';
 import { comps as curatedComps, tierOrder } from '../data/comps';
 import { academyComps } from '../data/compsAcademy';
 import tierOverridesJson from '../data/tierOverrides.json';
+import augmentsJson from '../data/augments.json';
 import { set19Champions, set19Traits, set19Items } from './set19';
 import type {
   Augment,
@@ -75,7 +76,7 @@ export const comps: Comp[] = [...curatedComps, ...academyComps].map((comp) => {
   return tier && tier !== comp.tier ? { ...comp, tier } : comp;
 });
 export { tierOrder };
-export const augments: Augment[] = [];
+export const augments: Augment[] = augmentsJson as Augment[];
 export const meta = metaJson as {
   set: number;
   setName: Localized;
