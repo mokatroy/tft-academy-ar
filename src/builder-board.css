@@ -1,0 +1,38 @@
+/* Builder / board hex visibility overrides — empty cells must be clearly visible */
+.hex-cell {
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+}
+
+.hex-cell:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.hex-cell.center-hex {
+  background: rgba(245, 196, 81, 0.09) !important;
+}
+
+.builder-board button.hex-cell {
+  border: none;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+.builder-board .hex-cell:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.builder-board .hex-cell.center-hex {
+  background: rgba(245, 196, 81, 0.13) !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 196, 81, 0.28) !important;
+}
+
+.builder-board .hex-cell:hover {
+  background: rgba(245, 196, 81, 0.24) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(245, 196, 81, 0.55) !important;
+}
