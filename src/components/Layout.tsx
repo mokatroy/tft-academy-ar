@@ -13,6 +13,7 @@ export function Layout() {
   const location = useLocation();
   const { t, localizePath } = useI18n();
 
+  // /updates exists but is intentionally hidden from public navigation.
   const navItems = [
     { to: '/', label: t({ ar: 'الكومبوهات', en: 'Comps', ja: '構成' }) },
     { to: '/set-19', label: t({ ar: 'المجموعة 19', en: 'Set 19', ja: 'セット19' }) },
@@ -23,7 +24,6 @@ export function Layout() {
     { to: '/traits', label: t({ ar: 'الخواص', en: 'Traits', ja: '特性' }) },
     { to: '/learn', label: t({ ar: 'تعلّم', en: 'Learn', ja: '学ぶ' }) },
     { to: '/patch', label: t({ ar: 'الباتش', en: 'Patch', ja: 'パッチ' }) },
-    { to: '/updates', label: t({ ar: 'التحديثات', en: 'Updates', ja: 'アップデート' }) },
   ];
 
   // Dev-only convenience: show a download link for the source archive when the
