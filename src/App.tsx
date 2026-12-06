@@ -17,6 +17,9 @@ const Builder = lazy(() => import('./pages/Builder').then((m) => ({ default: m.B
 const Patch = lazy(() => import('./pages/Patch').then((m) => ({ default: m.Patch })));
 const Play = lazy(() => import('./pages/Play').then((m) => ({ default: m.Play })));
 const Set19 = lazy(() => import('./pages/Set19').then((m) => ({ default: m.Set19 })));
+const Updates = lazy(() => import('./pages/Updates').then((m) => ({ default: m.Updates })));
+const Learn = lazy(() => import('./pages/Learn').then((m) => ({ default: m.Learn })));
+const LearnLesson = lazy(() => import('./pages/LearnLesson').then((m) => ({ default: m.LearnLesson })));
 
 /** Derive the locale from the current URL and provide it to the tree. */
 function LocalizedProvider({ children }: { children: ReactNode }) {
@@ -71,6 +74,9 @@ export default function App() {
               <Route path="patch" element={<Patch />} />
               <Route path="play" element={<Play />} />
               <Route path="set-19" element={<Set19 />} />
+              <Route path="updates" element={<Updates />} />
+              <Route path="learn" element={<Learn />} />
+              <Route path="learn/:slug" element={<LearnLesson />} />
             </Route>
 
             {/* English */}
@@ -85,6 +91,9 @@ export default function App() {
                 <Route path="patch" element={<Patch />} />
                 <Route path="play" element={<Play />} />
                 <Route path="set-19" element={<Set19 />} />
+                <Route path="updates" element={<Updates />} />
+                <Route path="learn" element={<Learn />} />
+                <Route path="learn/:slug" element={<LearnLesson />} />
               </Route>
             </Route>
 
@@ -100,6 +109,9 @@ export default function App() {
                 <Route path="patch" element={<Patch />} />
                 <Route path="play" element={<Play />} />
                 <Route path="set-19" element={<Set19 />} />
+                <Route path="updates" element={<Updates />} />
+                <Route path="learn" element={<Learn />} />
+                <Route path="learn/:slug" element={<LearnLesson />} />
               </Route>
             </Route>
 
