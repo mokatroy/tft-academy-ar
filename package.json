@@ -7,8 +7,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "smoke": "node scripts/run-smoke.mjs",
+    "gen:sitemap": "node scripts/gen-sitemap.mjs",
     "fetch-data": "python3 scripts/fetch_data.py",
-    "fetch-set19": "node scripts/fetch_set19.mjs"
+    "fetch-set19": "node scripts/fetch_set19.mjs",
+    "fetch-icons": "node scripts/download_set19_icons.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

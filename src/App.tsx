@@ -1,18 +1,22 @@
+import { Suspense, lazy } from 'react';
 import type { ReactNode } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HoverTipProvider } from './components/HoverTip';
+import { Seo } from './components/Seo';
 import { Home } from './pages/Home';
-import { CompDetail } from './pages/CompDetail';
-import { Champions } from './pages/Champions';
-import { Items } from './pages/Items';
-import { Traits } from './pages/Traits';
-import { Builder } from './pages/Builder';
-import { Patch } from './pages/Patch';
-import { Play } from './pages/Play';
-// import { Set19 } from './pages/Set19'; // kept in codebase as short PBE archive if needed
 import { I18nProvider, parseLocaleFromPath } from './lib/i18n';
 import { useI18n } from './lib/i18n';
+
+// Secondary pages are split into their own chunks so the home page ships less JS.
+const CompDetail = lazy(() => import('./pages/CompDetail').then((m) => ({ default: m.CompDetail })));
+const Champions = lazy(() => import('./pages/Champions').then((m) => ({ default: m.Champions })));
+const Items = lazy(() => import('./pages/Items').then((m) => ({ default: m.Items })));
+const Traits = lazy(() => import('./pages/Traits').then((m) => ({ default: m.Traits })));
+const Builder = lazy(() => import('./pages/Builder').then((m) => ({ default: m.Builder })));
+const Patch = lazy(() => import('./pages/Patch').then((m) => ({ default: m.Patch })));
+const Play = lazy(() => import('./pages/Play').then((m) => ({ default: m.Play })));
+const Set19 = lazy(() => import('./pages/Set19').then((m) => ({ default: m.Set19 })));
 
 /** Derive the locale from the current URL and provide it to the tree. */
 function LocalizedProvider({ children }: { children: ReactNode }) {
@@ -20,9 +24,18 @@ function LocalizedProvider({ children }: { children: ReactNode }) {
   const { locale } = parseLocaleFromPath(location.pathname);
   return (
     <I18nProvider locale={locale}>
+      <Seo />
       {children}
       <HoverTipProvider />
     </I18nProvider>
+  );
+}
+
+function PageFallback() {
+  return (
+    <div className="page-fallback" role="status" aria-busy="true">
+      <span className="page-fallback-ring" aria-hidden="true" />
+    </div>
   );
 }
 
@@ -45,22 +58,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <LocalizedProvider>
-        <Routes>
-          {/* Default (Arabic, no prefix) */}
-          <Route element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="comp/:slug" element={<CompDetail />} />
-            <Route path="champions" element={<Champions />} />
-            <Route path="items" element={<Items />} />
-            <Route path="traits" element={<Traits />} />
-            <Route path="builder" element={<Builder />} />
-            <Route path="patch" element={<Patch />} />
-            <Route path="play" element={<Play />} />
-            {/* <Route path="set-19" element={<Set19 />} /> */}
-          </Route>
-
-          {/* English */}
-          <Route path="en">
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            {/* Default (Arabic, no prefix) */}
             <Route element={<Layout />}>
               <Route index element={<Home />} />
               <Route path="comp/:slug" element={<CompDetail />} />
@@ -70,27 +70,42 @@ export default function App() {
               <Route path="builder" element={<Builder />} />
               <Route path="patch" element={<Patch />} />
               <Route path="play" element={<Play />} />
-              {/* <Route path="set-19" element={<Set19 />} /> */}
+              <Route path="set-19" element={<Set19 />} />
             </Route>
-          </Route>
 
-          {/* Japanese */}
-          <Route path="ja">
-            <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="comp/:slug" element={<CompDetail />} />
-              <Route path="champions" element={<Champions />} />
-              <Route path="items" element={<Items />} />
-              <Route path="traits" element={<Traits />} />
-              <Route path="builder" element={<Builder />} />
-              <Route path="patch" element={<Patch />} />
-              <Route path="play" element={<Play />} />
-              {/* <Route path="set-19" element={<Set19 />} /> */}
+            {/* English */}
+            <Route path="en">
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="comp/:slug" element={<CompDetail />} />
+                <Route path="champions" element={<Champions />} />
+                <Route path="items" element={<Items />} />
+                <Route path="traits" element={<Traits />} />
+                <Route path="builder" element={<Builder />} />
+                <Route path="patch" element={<Patch />} />
+                <Route path="play" element={<Play />} />
+                <Route path="set-19" element={<Set19 />} />
+              </Route>
             </Route>
-          </Route>
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            {/* Japanese */}
+            <Route path="ja">
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="comp/:slug" element={<CompDetail />} />
+                <Route path="champions" element={<Champions />} />
+                <Route path="items" element={<Items />} />
+                <Route path="traits" element={<Traits />} />
+                <Route path="builder" element={<Builder />} />
+                <Route path="patch" element={<Patch />} />
+                <Route path="play" element={<Play />} />
+                <Route path="set-19" element={<Set19 />} />
+              </Route>
+            </Route>
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </LocalizedProvider>
     </BrowserRouter>
   );
