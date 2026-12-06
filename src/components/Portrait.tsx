@@ -12,7 +12,12 @@ export function Portrait({ championId, className = '' }: PortraitProps) {
   const champion = championMap.get(championId);
   const { t } = useI18n();
   if (!champion) {
-    return <div className={`unit-portrait ${className}`} aria-hidden="true" />;
+    // Unknown id: show a neutral placeholder instead of a blank slot.
+    return (
+      <div className={`unit-portrait unit-portrait-empty ${className}`} aria-hidden="true" title={championId}>
+        <span>?</span>
+      </div>
+    );
   }
   return (
     <div
@@ -21,7 +26,7 @@ export function Portrait({ championId, className = '' }: PortraitProps) {
       data-tip-id={champion.id}
     >
       {champion.icon ? (
-        <img src={champion.icon} alt={t(champion.name)} loading="lazy" />
+        <img src={champion.icon} alt={t(champion.name)} loading="lazy" decoding="async" />
       ) : (
         <span style={{ fontSize: 11 }}>{t(champion.name).slice(0, 1)}</span>
       )}
