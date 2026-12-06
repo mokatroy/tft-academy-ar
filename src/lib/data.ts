@@ -1,4 +1,5 @@
 import metaJson from '../data/meta.json';
+import { siteFacts } from '../data/meta';
 import patchNotesJson from '../data/patchnotes.json';
 import { comps as curatedComps, tierOrder } from '../data/comps';
 import { academyComps } from '../data/compsAcademy';
@@ -77,12 +78,19 @@ export const comps: Comp[] = [...curatedComps, ...academyComps].map((comp) => {
 });
 export { tierOrder };
 export const augments: Augment[] = augmentsJson as Augment[];
-export const meta = metaJson as {
+const metaBase = metaJson as {
   set: number;
   setName: Localized;
   patch: string;
   updated: Localized;
   source: string;
+};
+
+/** Patch/set facts come from the single source (src/data/meta.ts). */
+export const meta = {
+  ...metaBase,
+  set: siteFacts.set as number,
+  patch: siteFacts.patch as string,
 };
 export const patchNotes = patchNotesJson as unknown as PatchNotesData;
 
