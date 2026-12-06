@@ -15,13 +15,13 @@ export function Layout() {
 
   const navItems = [
     { to: '/', label: t({ ar: 'الكومبوهات', en: 'Comps', ja: '構成' }) },
+    { to: '/set-19', label: t({ ar: 'المجموعة 19', en: 'Set 19', ja: 'セット19' }) },
     { to: '/play', label: t({ ar: 'وضع اللعب', en: 'Play mode', ja: 'プレイモード' }) },
     { to: '/builder', label: t({ ar: 'المنشئ', en: 'Builder', ja: 'ビルダー' }) },
     { to: '/champions', label: t({ ar: 'الأبطال', en: 'Champions', ja: 'チャンピオン' }) },
     { to: '/items', label: t({ ar: 'العناصر', en: 'Items', ja: 'アイテム' }) },
     { to: '/traits', label: t({ ar: 'الخواص', en: 'Traits', ja: '特性' }) },
     { to: '/patch', label: t({ ar: 'الباتش', en: 'Patch', ja: 'パッチ' }) },
-    // /set-19 hidden — Set 19 is now the main content
   ];
 
   // Dev-only convenience: show a download link for the source archive when the
