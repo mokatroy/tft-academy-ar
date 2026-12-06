@@ -1,588 +1,273 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { CSSProperties } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Check, Coins, Search, Share2, Sparkles, Swords, Trash2, Users } from 'lucide-react';
-import { position } from '../components/Board';
-import { Portrait } from '../components/Portrait';
-import {
-  champions,
-  championMap,
-  compMap,
-  compTraits,
-  costColors,
-  itemMap,
-  items,
-  traits,
-  traitMap,
-} from '../lib/data';
-import { getTraitMeta } from '../lib/traitMeta';
+import { champions, costColors, traitMap } from '../lib/data';
 import { useI18n } from '../lib/i18n';
-import type { CompUnit, Star } from '../lib/types';
 
-const STORAGE_KEY = 'moka-builder-v1';
+const ROWS = 4;
+const COLS = 7;
+const MAX_UNITS = 10;
+const STORAGE_KEY = 'moka-builder-set18-v1';
 
-const championIndex = new Map(champions.map((champion, index) => [champion.id, index]));
-const itemIndex = new Map(items.map((item, index) => [item.id, index]));
+type BoardCell = { championId: string } | null;
+type BoardState = Record<string, BoardCell>;
 
-function encodeBoard(units: CompUnit[]): string {
-  const payload = units
-    .map((unit) => {
-      const parts = [
-        championIndex.get(unit.champion) ?? -1,
-        unit.row,
-        unit.col,
-        unit.star,
-        ...unit.items.map((id) => itemIndex.get(id) ?? -1),
-      ];
-      return parts.join(',');
-    })
-    .join(';');
-  return btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function cellKey(row: number, col: number) {
+  return `${row},${col}`;
 }
 
-function decodeBoard(raw: string): CompUnit[] | null {
-  try {
-    const payload = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
-    const units: CompUnit[] = [];
-    const used = new Set<string>();
-    for (const chunk of payload.split(';')) {
-      if (!chunk) continue;
-      const [ci, row, col, star, ...itemIds] = chunk.split(',').map(Number);
-      const champion = champions[ci];
-      if (!champion || row < 0 || row > 3 || col < 0 || col > 6) return null;
-      if (star !== 1 && star !== 2 && star !== 3) return null;
-      const cell = `${row}-${col}`;
-      if (used.has(cell)) return null;
-      used.add(cell);
-      const unitItems = itemIds
-        .filter((index) => index >= 0 && index < items.length)
-        .map((index) => items[index].id)
-        .slice(0, 3);
-      units.push({ champion: champion.id, row, col, star: star as Star, items: unitItems });
+function emptyBoard(): BoardState {
+  const board: BoardState = {};
+  for (let r = 0; r < ROWS; r += 1) {
+    for (let c = 0; c < COLS; c += 1) {
+      board[cellKey(r, c)] = null;
     }
-    return units;
-  } catch {
-    return null;
   }
+  return board;
 }
 
-function sanitizeUnits(raw: unknown): CompUnit[] | null {
-  if (!Array.isArray(raw)) return null;
-  const units: CompUnit[] = [];
-  const used = new Set<string>();
-  for (const entry of raw) {
-    if (!entry || typeof entry !== 'object') return null;
-    const { champion, row, col, star, items: unitItems } = entry as Partial<CompUnit>;
-    if (typeof champion !== 'string' || !championMap.has(champion)) return null;
-    if (typeof row !== 'number' || row < 0 || row > 3) return null;
-    if (typeof col !== 'number' || col < 0 || col > 6) return null;
-    if (star !== 1 && star !== 2 && star !== 3) return null;
-    const cell = `${row}-${col}`;
-    if (used.has(cell)) return null;
-    used.add(cell);
-    const cleanItems = Array.isArray(unitItems)
-      ? unitItems.filter((id): id is string => typeof id === 'string' && itemMap.has(id)).slice(0, 3)
-      : [];
-    units.push({ champion, row, col, star, items: cleanItems });
+function loadBoard(): BoardState {
+  if (typeof window === 'undefined') return emptyBoard();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyBoard();
+    const parsed = JSON.parse(raw) as BoardState;
+    const board = emptyBoard();
+    for (const [key, value] of Object.entries(parsed)) {
+      if (value && typeof value.championId === 'string') board[key] = value;
+    }
+    return board;
+  } catch {
+    return emptyBoard();
   }
-  return units;
 }
 
 export function Builder() {
-  const [searchParams] = useSearchParams();
-  const { t, locale, localizePath } = useI18n();
-
-  const [units, setUnits] = useState<CompUnit[]>(() => {
-    const shared = searchParams.get('b');
-    if (shared) {
-      const decoded = decodeBoard(shared);
-      if (decoded) return decoded;
-    }
-    const load = searchParams.get('load');
-    if (load) {
-      const comp = compMap.get(load);
-      if (comp) return comp.units.map((unit) => ({ ...unit, items: [...unit.items] }));
-    }
-    if (typeof window !== 'undefined') {
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const stored = sanitizeUnits(JSON.parse(raw));
-          if (stored) return stored;
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-    return [];
-  });
-
-  const [selected, setSelected] = useState<string | null>(null);
+  const { t, locale } = useI18n();
+  const [board, setBoard] = useState<BoardState>(() => loadBoard());
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [costFilter, setCostFilter] = useState<number | 'all'>('all');
   const [query, setQuery] = useState('');
-  const [costFilter, setCostFilter] = useState<number | null>(null);
-  const [traitFilter, setTraitFilter] = useState('');
-  const [itemPicker, setItemPicker] = useState(false);
-  const [pickerKind, setPickerKind] = useState<'all' | 'component' | 'completed'>('all');
-  const [copied, setCopied] = useState(false);
-  const [shareUrl, setShareUrl] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const loadParam = searchParams.get('load');
-  useEffect(() => {
-    if (!loadParam) return;
-    const comp = compMap.get(loadParam);
-    if (comp) {
-      setUnits(comp.units.map((unit) => ({ ...unit, items: [...unit.items] })));
-      setSelected(null);
-      setItemPicker(false);
-    }
-  }, [loadParam]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    document.title = `${t({ ar: 'باني الفريق', en: 'Team Builder', ja: 'チームビルダー' })} | MokaTroy`;
+  }, [t]);
+
+  useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(board));
     } catch {
       /* ignore */
     }
-  }, [units]);
+  }, [board]);
 
-  useEffect(() => {
-    if (!notice) return undefined;
-    const timer = window.setTimeout(() => setNotice(null), 2600);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
-
-  useEffect(() => {
-    document.title = `${t({ ar: 'المنشئ', en: 'Builder', ja: 'ビルダー' })} | MokaTroy`;
-  }, [t]);
-
-  const selectedUnit = selected ? units.find((unit) => unit.champion === selected) : undefined;
-  const traitList = compTraits({ units });
-  const totalCost = units.reduce((sum, unit) => sum + (championMap.get(unit.champion)?.cost ?? 0), 0);
-
-  const pool = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    const traitName = (id: string) => t(traitMap.get(id)?.name).toLowerCase();
-    return champions
-      .filter((champion) => (costFilter ? champion.cost === costFilter : true))
-      .filter((champion) => (traitFilter ? champion.traits.includes(traitFilter) : true))
-      .filter((champion) =>
-        normalized
-          ? `${t(champion.name)} ${champion.traits.map(traitName).join(' ')}`.toLowerCase().includes(normalized)
-          : true,
-      )
-      .sort((a, b) => a.cost - b.cost || t(a.name).localeCompare(t(b.name), locale));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, costFilter, traitFilter, t, locale]);
-
-  const pickerItems = useMemo(
-    () => items.filter((item) => (pickerKind === 'all' ? true : item.kind === pickerKind)),
-    [pickerKind],
+  const unitsOnBoard = useMemo(
+    () => Object.values(board).filter((cell): cell is { championId: string } => Boolean(cell)),
+    [board],
   );
+  const unitCount = unitsOnBoard.length;
+  const onBoardIds = useMemo(() => new Set(unitsOnBoard.map((u) => u.championId)), [unitsOnBoard]);
 
-  const addChampion = (id: string) => {
-    const existing = units.find((unit) => unit.champion === id);
-    if (existing) {
-      setSelected(existing.champion);
-      setItemPicker(false);
-      return;
-    }
-    for (let row = 0; row < 4; row += 1) {
-      for (let col = 0; col < 7; col += 1) {
-        if (!units.some((unit) => unit.row === row && unit.col === col)) {
-          setUnits((prev) => [...prev, { champion: id, row, col, star: 1, items: [] }]);
-          setSelected(id);
-          setItemPicker(false);
-          return;
-        }
+  const traitRows = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const unit of unitsOnBoard) {
+      const champ = champions.find((c) => c.id === unit.championId);
+      if (!champ) continue;
+      for (const traitId of champ.traits) {
+        counts.set(traitId, (counts.get(traitId) ?? 0) + 1);
       }
     }
-    setNotice(
-      t({
-        ar: 'اللوح ممتلئ — احذف وحدة أولًا.',
-        en: 'Board is full — remove a unit first.',
-        ja: '盤面がいっぱいです。先にユニットを外してください。',
-      }),
-    );
-  };
+    return [...counts.entries()]
+      .map(([id, count]) => ({
+        id,
+        count,
+        name: traitMap.get(id)?.name ?? { ar: id, en: id, ja: id },
+        active: count >= 2,
+      }))
+      .sort((a, b) => b.count - a.count || t(a.name).localeCompare(t(b.name), locale));
+  }, [unitsOnBoard, t, locale]);
 
-  const onCellClick = (row: number, col: number) => {
-    const unit = units.find((entry) => entry.row === row && entry.col === col);
-    if (unit) {
-      setSelected((prev) => (prev === unit.champion ? null : unit.champion));
-      setItemPicker(false);
+  const pool = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return champions
+      .filter((c) => (costFilter === 'all' ? true : c.cost === costFilter))
+      .filter((c) => (q ? `${t(c.name)} ${c.id}`.toLowerCase().includes(q) : true))
+      .sort((a, b) => a.cost - b.cost || t(a.name).localeCompare(t(b.name), locale));
+  }, [costFilter, query, t, locale]);
+
+  const placeOrRemove = (row: number, col: number) => {
+    const key = cellKey(row, col);
+    const existing = board[key];
+    if (existing) {
+      setBoard((prev) => ({ ...prev, [key]: null }));
       return;
     }
-    if (selected) {
-      setUnits((prev) => prev.map((unit2) => (unit2.champion === selected ? { ...unit2, row, col } : unit2)));
-    }
-  };
-
-  const setStar = (star: Star) => {
-    if (!selectedUnit) return;
-    setUnits((prev) => prev.map((unit) => (unit.champion === selectedUnit.champion ? { ...unit, star } : unit)));
-  };
-
-  const toggleItem = (itemId: string) => {
-    if (!selectedUnit) return;
-    const has = selectedUnit.items.includes(itemId);
-    if (!has && selectedUnit.items.length >= 3) {
-      setNotice(
-        t({
-          ar: 'كل وحدة تحمل 3 عناصر كحد أقصى.',
-          en: 'Each unit holds a maximum of 3 items.',
-          ja: 'ユニットは最大3個のアイテムを装備できます。',
-        }),
-      );
-      return;
-    }
-    setUnits((prev) =>
-      prev.map((unit) =>
-        unit.champion === selectedUnit.champion
-          ? {
-              ...unit,
-              items: has ? unit.items.filter((id) => id !== itemId) : [...unit.items, itemId],
-            }
-          : unit,
-      ),
-    );
-  };
-
-  const removeSelected = () => {
-    if (!selectedUnit) return;
-    setUnits((prev) => prev.filter((unit) => unit.champion !== selectedUnit.champion));
-    setSelected(null);
-    setItemPicker(false);
+    if (!selectedId) return;
+    if (unitCount >= MAX_UNITS) return;
+    if (onBoardIds.has(selectedId)) return;
+    setBoard((prev) => ({ ...prev, [key]: { championId: selectedId } }));
+    setSelectedId(null);
   };
 
   const clearBoard = () => {
-    setUnits([]);
-    setSelected(null);
-    setItemPicker(false);
-    setShareUrl(null);
+    setBoard(emptyBoard());
+    setSelectedId(null);
   };
 
-  const share = async () => {
-    const url = `${window.location.origin}${localizePath('/builder')}?b=${encodeBoard(units)}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareUrl(null);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-      setShareUrl(url);
-    }
-  };
-
-  const renderTrait = (entry: (typeof traitList)[number]) => {
-    const meta = getTraitMeta(entry.id);
-    return (
-      <div
-        className={`trait-row ${entry.active ? 'active' : ''}`}
-        key={entry.id}
-        style={{ '--trait-color': meta.color } as CSSProperties}
-        data-tip-kind="trait"
-        data-tip-id={entry.id}
-      >
-        <span className="trait-icon">
-          <meta.Icon size={16} />
-        </span>
-        <div>
-          <div className="trait-name">{t(entry.name)}</div>
-          <div className="trait-steps">
-            {entry.breakpoints.length > 0
-              ? entry.breakpoints.map((step) => `${step}`).join(' / ')
-              : t({ ar: 'خاصية فريدة', en: 'Unique trait', ja: 'ユニーク特性' })}
-            {entry.active && entry.nextBreakpoint
-              ? ` · ${t({ ar: 'التالي', en: 'next', ja: '次' })} ${entry.nextBreakpoint}`
-              : ''}
-          </div>
-        </div>
-        <span className="trait-count">{entry.count}</span>
-      </div>
-    );
-  };
+  const costs: Array<number | 'all'> = ['all', 1, 2, 3, 4, 5, 7];
 
   return (
-    <div className="fade-in">
-      <div className="section-head">
-        <div>
-          <h1 className="section-title">{t({ ar: 'منشئ الكومبوهات', en: 'Comp builder', ja: '構成ビルダー' })}</h1>
-          <p className="section-sub">
-            {t({
-              ar: 'ابنِ كومبك الخاص: اختر الأبطال، رتّبهم على اللوح، وزّد العناصر والنجوم.',
-              en: 'Build your own comp: pick champions, place them on the hex grid, add items and stars.',
-              ja: '独自の構成を作り、チャンピオンを選び、ヘックスに配置し、アイテムと星を設定。',
-            })}
-          </p>
-        </div>
-      </div>
+    <div className="fade-in set18-builder-page">
+      <p className="set18-eyebrow">SET 19 · TEAM BUILDER</p>
+      <h1 className="set18-page-title">{t({ ar: 'باني الفريق', en: 'Team Builder', ja: 'チームビルダー' })}</h1>
+      <p className="set18-page-sub">
+        {t({
+          ar: 'اختار تشامبيونز وحطهم على البورد — التريتس تتعدّ تلقائيًا',
+          en: 'Pick champions and place them on the board — traits update live',
+          ja: 'チャンピオンを選んで盤面に配置 — 特性は自動更新',
+        })}
+      </p>
 
-      <div className="builder-layout">
-        <section className="panel builder-pool">
-          <h2 className="panel-title">
-            <Swords size={15} />
-            {t({ ar: 'الأبطال', en: 'Champions', ja: 'チャンピオン' })}
-            <span className="hint">
-              {pool.length}/{champions.length}
+      <div className="set18-builder-layout">
+        <section className="set18-board-wrap">
+          <div className="set18-toolbar">
+            <span className="set18-count">
+              {unitCount} / {MAX_UNITS}
             </span>
-          </h2>
-
-          <label className="search-field">
-            <Search size={15} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t({
-                ar: 'ابحث باسم بطل أو خاصية…',
-                en: 'Search champion or trait…',
-                ja: 'チャンピオン名や特性で検索…',
-              })}
-            />
-          </label>
-
-          <div className="filter-group">
-            <button className={`filter-chip ${costFilter === null ? 'active' : ''}`} onClick={() => setCostFilter(null)}>
-              {t({ ar: 'الكل', en: 'All', ja: 'すべて' })}
+            <button type="button" className="set18-btn ghost" onClick={clearBoard}>
+              {t({ ar: 'مسح البورد', en: 'Clear board', ja: 'クリア' })}
             </button>
-            {[1, 2, 3, 4, 5, 7].map((value) => (
-              <button
-                key={value}
-                className={`filter-chip ${costFilter === value ? 'active' : ''}`}
-                onClick={() => setCostFilter(costFilter === value ? null : value)}
-                style={
-                  costFilter === value
-                    ? { color: costColors[value], borderColor: `${costColors[value]}55` }
-                    : undefined
-                }
-              >
-                {value}
-              </button>
-            ))}
           </div>
 
-          <select
-            className="filter-select"
-            value={traitFilter}
-            onChange={(event) => setTraitFilter(event.target.value)}
-            aria-label={t({ ar: 'تصفية حسب الخاصية', en: 'Filter by trait', ja: '特性で絞り込み' })}
-          >
-            <option value="">{t({ ar: 'كل الخواص', en: 'All traits', ja: '全特性' })}</option>
-            {traits.map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                {t(entry.name)}
-              </option>
-            ))}
-          </select>
-
-          <p className="result-count">
-            {pool.length} {t({ ar: 'بطل', en: 'champions', ja: '体' })}
-          </p>
-
-          <div className="pool-grid">
-            {pool.map((champion) => {
-              const onBoard = units.some((unit) => unit.champion === champion.id);
-              return (
-                <button
-                  type="button"
-                  key={champion.id}
-                  className={`pool-chip ${onBoard ? 'on-board' : ''}`}
-                  onClick={() => addChampion(champion.id)}
-                  data-tip-kind="champion"
-                  data-tip-id={champion.id}
-                >
-                  <Portrait championId={champion.id} />
-                  <span style={{ color: costColors[champion.cost] }}>{t(champion.name)}</span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        <div className="builder-board">
-          <div className="builder-bar">
-            <div className="builder-meta">
-              <span className="builder-meta-item">
-                <Users size={13} />
-                <b>{units.length}</b> {t({ ar: 'وحدة', en: 'units', ja: '体' })}
-              </span>
-              <span className="builder-meta-item">
-                <Coins size={13} />
-                <b>{totalCost}</b> {t({ ar: 'ذهب', en: 'gold', ja: 'ゴールド' })}
-              </span>
-              {notice && <span className="builder-notice">{notice}</span>}
-            </div>
-
-            <div className="builder-actions">
-              <button className="btn btn-ghost" onClick={share} disabled={units.length === 0}>
-                {copied ? <Check size={14} /> : <Share2 size={14} />}
-                {copied
-                  ? t({ ar: 'تم النسخ', en: 'Copied', ja: 'コピー済み' })
-                  : t({ ar: 'مشاركة', en: 'Share', ja: '共有' })}
-              </button>
-              <button className="btn btn-ghost" onClick={clearBoard} disabled={units.length === 0}>
-                <Trash2 size={14} />
-                {t({ ar: 'مسح الكل', en: 'Clear', ja: 'クリア' })}
-              </button>
-            </div>
-          </div>
-
-          {shareUrl && (
-            <p className="builder-notice" style={{ marginBottom: 8 }}>
-              {shareUrl}
-            </p>
-          )}
-
-          <div className="board builder-hexes">
-            {Array.from({ length: 4 }, (_, row) =>
-              Array.from({ length: 7 }, (_, col) => {
-                const unit = units.find((entry) => entry.row === row && entry.col === col);
-                if (!unit) {
+          <div className="set18-hex-grid" aria-label={t({ ar: 'لوح اللعب', en: 'Board', ja: '盤面' })}>
+            {Array.from({ length: ROWS }, (_, row) => (
+              <div key={row} className={`set18-row${row % 2 === 1 ? ' offset' : ''}`}>
+                {Array.from({ length: COLS }, (_, col) => {
+                  const key = cellKey(row, col);
+                  const cell = board[key];
+                  const champ = cell ? champions.find((c) => c.id === cell.championId) : null;
+                  if (champ) {
+                    return (
+                      <button
+                        type="button"
+                        key={key}
+                        className="set18-hex filled"
+                        title={t(champ.name)}
+                        onClick={() => placeOrRemove(row, col)}
+                      >
+                        <span className="set18-hex-inner">
+                          {champ.icon ? <img src={champ.icon} alt={t(champ.name)} loading="lazy" /> : null}
+                        </span>
+                        <span
+                          className="set18-hex-x"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            placeOrRemove(row, col);
+                          }}
+                          aria-label={t({ ar: 'حذف', en: 'Remove', ja: '削除' })}
+                        >
+                          ×
+                        </span>
+                      </button>
+                    );
+                  }
                   return (
                     <button
                       type="button"
-                      key={`${row}-${col}`}
-                      className={`hex-cell${row === 1 || row === 2 ? ' center-hex' : ''}`}
-                      style={position(row, col)}
-                      onClick={() => onCellClick(row, col)}
+                      key={key}
+                      className="set18-hex empty"
+                      onClick={() => placeOrRemove(row, col)}
                       aria-label={`cell ${row},${col}`}
-                    />
-                  );
-                }
-                const champion = championMap.get(unit.champion);
-                if (!champion) return null;
-                return (
-                  <button
-                    type="button"
-                    key={`${unit.champion}-${unit.row}-${unit.col}`}
-                    className={`hex-unit builder-unit ${selected === unit.champion ? 'selected' : ''}`}
-                    style={position(unit.row, unit.col)}
-                    onClick={() => onCellClick(unit.row, unit.col)}
-                    data-tip-kind="champion"
-                    data-tip-id={unit.champion}
-                  >
-                    <span
-                      className="hex-portrait"
-                      style={
-                        {
-                          '--cost-color':
-                            ({ 1: '#6b7789', 2: '#3fbf7f', 3: '#3b9ae1', 4: '#b45cf0', 5: '#f0b232', 7: '#ff6b9d' } as Record<
-                              number,
-                              string
-                            >)[champion.cost] ?? '#2c3a52',
-                        } as CSSProperties
-                      }
                     >
-                      {champion.icon ? <img src={champion.icon} alt="" loading="lazy" /> : null}
-                      <span className="hex-stars">{'★'.repeat(unit.star)}</span>
-                    </span>
-                    {unit.items.length > 0 && (
-                      <span className="hex-items">
-                        {unit.items.map((itemId) => {
-                          const item = itemMap.get(itemId);
-                          return item?.icon ? <img key={itemId} src={item.icon} alt="" loading="lazy" /> : null;
-                        })}
-                      </span>
-                    )}
-                  </button>
-                );
-              }),
-            )}
+                      <span className="set18-hex-inner" />
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
-          <aside className="panel builder-side">
-            <h2 className="panel-title">
-              <Sparkles size={15} />
-              {t({ ar: 'الخواص', en: 'Traits', ja: '特性' })}
-            </h2>
-            <div className="trait-list">
-              {traitList.length === 0 ? (
-                <p className="empty-state" style={{ padding: 12, fontSize: 12 }}>
-                  {t({ ar: 'أضف أبطالًا لترى الخواص.', en: 'Add champions to see traits.', ja: 'チャンピオンを追加すると特性が表示されます。' })}
-                </p>
-              ) : (
-                traitList.map((entry) => renderTrait(entry))
-              )}
-            </div>
+          <p className="set18-hint">
+            {t({
+              ar: 'اضغط على خانة فاضية بعد ما تختار تشامبيون من تحت',
+              en: 'Select a champion below, then click an empty hex',
+              ja: '下からチャンピオンを選び、空きヘックスをクリック',
+            })}
+          </p>
+        </section>
 
-            {selectedUnit && (
-              <div className="builder-selected">
-                <div className="builder-selected-head">
-                  <Portrait championId={selectedUnit.champion} />
-                  <div>
-                    <div className="builder-selected-name">{t(championMap.get(selectedUnit.champion)?.name)}</div>
-                    <div className="builder-selected-cost" style={{ color: costColors[championMap.get(selectedUnit.champion)?.cost ?? 1] }}>
-                      {championMap.get(selectedUnit.champion)?.cost}{' '}
-                      {t({ ar: 'ذهب', en: 'gold', ja: 'ゴールド' })}
-                    </div>
-                  </div>
-                  <button className="btn btn-ghost" onClick={removeSelected}>
-                    <Trash2 size={14} />
-                  </button>
+        <aside className="set18-traits">
+          <h2>{t({ ar: 'التريتس', en: 'Traits', ja: '特性' })}</h2>
+          <div className="set18-traits-list">
+            {traitRows.length === 0 ? (
+              <p className="set18-traits-empty">
+                {t({
+                  ar: 'حط تشامبيونز عشان تظهر التريتس',
+                  en: 'Place champions to see traits',
+                  ja: 'チャンピオンを置くと特性が表示されます',
+                })}
+              </p>
+            ) : (
+              traitRows.map((row) => (
+                <div key={row.id} className={`set18-trait-row${row.active ? ' active' : ''}`}>
+                  <span className="set18-trait-name">{t(row.name)}</span>
+                  <span className="set18-trait-count">{row.count}</span>
                 </div>
-
-                <div className="star-row">
-                  {([1, 2, 3] as Star[]).map((star) => (
-                    <button
-                      key={star}
-                      className={`star-btn ${selectedUnit.star === star ? 'active' : ''}`}
-                      onClick={() => setStar(star)}
-                    >
-                      {'★'.repeat(star)}
-                    </button>
-                  ))}
-                </div>
-
-                <button className="btn btn-ghost" style={{ width: '100%', marginTop: 8 }} onClick={() => setItemPicker((v) => !v)}>
-                  {itemPicker
-                    ? t({ ar: 'إخفاء العناصر', en: 'Hide items', ja: 'アイテムを隠す' })
-                    : t({ ar: 'إدارة العناصر', en: 'Manage items', ja: 'アイテム管理' })}
-                </button>
-
-                {itemPicker && (
-                  <div className="item-picker">
-                    <div className="filter-group" style={{ marginBottom: 8 }}>
-                      {(['all', 'component', 'completed'] as const).map((kind) => (
-                        <button
-                          key={kind}
-                          className={`filter-chip ${pickerKind === kind ? 'active' : ''}`}
-                          onClick={() => setPickerKind(kind)}
-                        >
-                          {kind === 'all'
-                            ? t({ ar: 'الكل', en: 'All', ja: 'すべて' })
-                            : kind === 'component'
-                              ? t({ ar: 'مكونات', en: 'Components', ja: 'コンポーネント' })
-                              : t({ ar: 'مكتملة', en: 'Completed', ja: '完成' })}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="item-picker-grid">
-                      {pickerItems.map((item) => {
-                        const equipped = selectedUnit.items.includes(item.id);
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            className={`item-chip ${equipped ? 'equipped' : ''}`}
-                            onClick={() => toggleItem(item.id)}
-                            data-tip-kind="item"
-                            data-tip-id={item.id}
-                          >
-                            {item.icon ? <img src={item.icon} alt="" loading="lazy" /> : null}
-                            <span>{t(item.name)}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
+              ))
             )}
-          </aside>
-        </div>
+          </div>
+        </aside>
       </div>
+
+      <section className="set18-pool">
+        <div className="set18-pool-toolbar">
+          <div className="set18-cost-tabs">
+            {costs.map((cost) => (
+              <button
+                type="button"
+                key={String(cost)}
+                className={costFilter === cost ? 'active' : ''}
+                data-cost={cost === 'all' ? 'all' : String(cost)}
+                onClick={() => setCostFilter(cost)}
+                style={
+                  cost !== 'all' && costFilter === cost
+                    ? { color: costColors[cost], borderColor: `${costColors[cost]}88` }
+                    : undefined
+                }
+              >
+                {cost === 'all' ? t({ ar: 'الكل', en: 'All', ja: 'すべて' }) : `${cost}¢`}
+              </button>
+            ))}
+          </div>
+          <input
+            className="set18-pool-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t({ ar: 'بحث…', en: 'Search…', ja: '検索…' })}
+          />
+        </div>
+
+        <div className="set18-pool-grid">
+          {pool.map((champ) => {
+            const onBoard = onBoardIds.has(champ.id);
+            const selected = selectedId === champ.id;
+            return (
+              <button
+                type="button"
+                key={champ.id}
+                className={`set18-pool-champ cost-${champ.cost}${selected ? ' selected' : ''}${onBoard ? ' on-board' : ''}`}
+                onClick={() => {
+                  if (onBoard) return;
+                  setSelectedId((prev) => (prev === champ.id ? null : champ.id));
+                }}
+                disabled={onBoard}
+              >
+                {champ.icon ? <img src={champ.icon} alt="" loading="lazy" /> : <span className="set18-pool-fallback" />}
+                <span>{t(champ.name)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
