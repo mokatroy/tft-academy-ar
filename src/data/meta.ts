@@ -8,16 +8,16 @@ import type { Locale, Localized } from '../lib/types';
  */
 export const siteFacts = {
   set: 19,
-  patch: '19.1',
-  /** Date the patch 19.1 dataset was pulled (see src/data/set19.meta.json "fetched"). */
-  patchDate: '2026-12-02',
+  patch: '19.2',
+  /** Date the patch 19.2 notes went live. */
+  patchDate: '2026-12-15',
   /** Set 19 comps + guides. */
-  compsUpdated: '2026-12-06',
+  compsUpdated: '2026-12-17',
   learnUpdated: '2026-12-06',
-  /** Items, augments, champions and traits (same CommunityDragon pull). */
-  itemsUpdated: '2026-12-02',
+  /** Items, augments, champions and traits. */
+  itemsUpdated: '2026-12-17',
   /** Site pages / tools. */
-  siteUpdated: '2026-12-06',
+  siteUpdated: '2026-12-17',
 } as const;
 
 export type UpdateTag = 'comps' | 'items' | 'augments' | 'learn' | 'tool' | 'site';
@@ -35,6 +35,20 @@ export interface UpdateEntry {
  * inside the same date is what you write here). Only real, shipped changes.
  */
 export const updates: UpdateEntry[] = [
+  {
+    date: '2026-12-17',
+    tag: 'comps',
+    title: {
+      ar: 'الموقع على باتش 19.2',
+      en: 'Site on patch 19.2',
+      ja: 'サイトをパッチ19.2に更新',
+    },
+    body: {
+      ar: 'أول باتش توازن كبير لسيت 19: تقوية Arcanist / Heartsteel / Hitmaker / Jazz / True Damage، تخفيف Classical 4، نيرف Ziggs وJax وAshe وGraves وAurora، أوجمنت جديد لـ Kai\'Sa + Evelynn، وتعديلات Double Up.',
+      en: 'First major Set 19 balance patch: buffs to Arcanist, Heartsteel, Hitmaker, Jazz and True Damage; Classical 4 heal cut; nerfs to Ziggs, Jax, Ashe, Graves and Aurora; new Kai\'Sa + Evelynn augment; Double Up loot trims.',
+      ja: 'セット19初の大型バランス。Arcanist・Heartsteel・Hitmaker・Jazz・True Damage強化、Classical4回復低下、Ziggs・Jax・Ashe・Graves・Aurora弱体、Kai\'Sa+Evelynn新オーグメント、Double Up報酬調整。',
+    },
+  },
   {
     date: '2026-12-06',
     tag: 'learn',
@@ -58,9 +72,9 @@ export const updates: UpdateEntry[] = [
       ja: '全ページにパッチ・最終更新バー、アップデートページを追加',
     },
     body: {
-      ar: 'كل صفحة بقت تعرض الباتش الحالي (19.1) وتاريخ آخر تحديث، وصفحة /updates دي بتتغذّى من ملف واحد للحقائق الزمنية.',
-      en: 'Every page now shows the live patch (19.1) with its last-updated date, and this /updates page is fed by the same single facts file.',
-      ja: '各ページに現在のパッチ（19.1）と最終更新日を表示。この/updatesは同じファクトファイルから生成。',
+      ar: 'كل صفحة بقت تعرض الباتش الحالي وتاريخ آخر تحديث، وصفحة /updates بتتغذّى من ملف واحد للحقائق الزمنية.',
+      en: 'Every page shows the live patch with its last-updated date, and /updates is fed by the same single facts file.',
+      ja: '各ページに現在のパッチと最終更新日を表示。/updatesは同じファクトファイルから生成。',
     },
   },
   {
@@ -100,8 +114,8 @@ export const updates: UpdateEntry[] = [
       ja: '/set-19 のセット19ページを有効化',
     },
     body: {
-      ar: 'صفحة المجموعة 19 بقت مفتوحة في التلات لغات ولها لينك في المنيو، بدل ما كانت متعطلة.',
-      en: 'The Set 19 reference page is live in all three languages with a menu link instead of being disabled.',
+      ar: 'صفحة المجموعة 19 بقت مفتوحة في التلات لغات ولها لينك في المنيو.',
+      en: 'The Set 19 reference page is live in all three languages with a menu link.',
       ja: 'セット19リファレンスを3言語で公開し、メニューからも開けるように。',
     },
   },
@@ -114,9 +128,9 @@ export const updates: UpdateEntry[] = [
       ja: 'パッチ19.1データ更新',
     },
     body: {
-      ar: 'بيانات المجموعة 19 من Riot/CommunityDragon: 50 خاصية، 94 بطل، 161 عنصر، وأوجمنتس الباتش 19.1.',
-      en: 'Set 19 data from Riot/CommunityDragon: 50 traits, 94 champions, 161 items, and the patch 19.1 augments.',
-      ja: 'Riot/CommunityDragonのセット19データ：50特性、94チャンピオン、161アイテム、パッチ19.1オーグメント。',
+      ar: 'بيانات المجموعة 19 من Riot/CommunityDragon: خواص، أبطال، عناصر، وأوجمنتس الإطلاق.',
+      en: 'Set 19 data from Riot/CommunityDragon: traits, champions, items, and launch augments.',
+      ja: 'Riot/CommunityDragonのセット19データ：特性、チャンピオン、アイテム、ローンチオーグメント。',
     },
   },
 ];
