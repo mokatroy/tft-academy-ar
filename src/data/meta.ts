@@ -1,21 +1,45 @@
 import type { Locale, Localized } from '../lib/types';
+import cdragonMetaJson from './generated/meta.json';
+import curatedMetaJson from './set19.meta.json';
+
+/** Facts written by `npm run sync:data` (Community Dragon, no key needed). */
+const cdragonMeta = cdragonMetaJson as {
+  patch: string | null;
+  setNumber: number;
+  siteSet: number;
+  matched: boolean;
+  fetchedAt: string;
+};
+const curatedMeta = curatedMetaJson as { set: number; patch: string; fetched: string };
+
+/** The feed only replaces the patch when it is serving the same set the site curates. */
+const feedDrivesSite = cdragonMeta.matched && cdragonMeta.setNumber === cdragonMeta.siteSet;
 
 /**
  * Single source of truth for every date the site shows.
  *
- * When comps / items / augments change, edit the date here only — the header
- * strip, the pages and /updates all read from this file.
+ * `set`/`patch` come from src/data/generated/meta.json (written by the sync
+ * script), with the curated set19.meta.json as the fallback while Community
+ * Dragon is still on a different set. Set 19 numbers are refreshed from the
+ * public TFT Academy asset API (scripts/fetch_set19.mjs) on each patch.
  */
 export const siteFacts = {
-  set: 19,
-  patch: '19.2',
+  set: cdragonMeta.siteSet || curatedMeta.set,
+  patch: feedDrivesSite && cdragonMeta.patch ? cdragonMeta.patch : curatedMeta.patch,
+  /** Live feed facts, shown on /updates and used for the data freshness tag. */
+  dataSet: cdragonMeta.setNumber,
+  dataPatch: cdragonMeta.patch ?? curatedMeta.patch,
+  dataFetchedAt: cdragonMeta.fetchedAt.slice(0, 10),
+  dataSetMatched: feedDrivesSite,
+  /** Date the set-19 dataset was pulled from the public TFT Academy asset API. */
+  setDataFetchedAt: curatedMeta.fetched,
   /** Date the patch 19.2 notes went live. */
   patchDate: '2026-12-15',
   /** Set 19 comps + guides. */
   compsUpdated: '2026-12-17',
   learnUpdated: '2026-12-06',
   /** Items, augments, champions and traits. */
-  itemsUpdated: '2026-12-17',
+  itemsUpdated: curatedMeta.fetched,
   /** Site pages / tools. */
   siteUpdated: '2026-12-17',
 } as const;
@@ -35,6 +59,20 @@ export interface UpdateEntry {
  * inside the same date is what you write here). Only real, shipped changes.
  */
 export const updates: UpdateEntry[] = [
+  {
+    date: '2026-12-17',
+    tag: 'items',
+    title: {
+      ar: 'بيانات أبطال وعناصر وخواص سِت 19 اتحدّثت لباتش 19.2',
+      en: 'Set 19 champion, item and trait data refreshed for patch 19.2',
+      ja: 'セット19のチャンピオン・アイテム・特性データをパッチ19.2に更新',
+    },
+    body: {
+      ar: 'أرقام القدرات التفصيلية اتحدّثت لـ 77 بطل، و10 أبطال اتغيرت إحصاءاتهم الأساسية، و4 مانا، واسمى قدرتين. الخواص اتحدّثت لـ 29 خاصية (منها 11 وصف)، والعناصر لـ 25 عنصر + عنصر جديد، و7 أوغمنتس من المعروضين. المصدر: واجهة أصول TFT Academy العامة (بدون مفتاح) لأن Community Dragon لسه مفيهوش سِت 19 — آخر حاجة عنده سِت 18 على باتش 16.24. العربي والياباني والتسميات التحريرية والكومبوهات زي ما هي.',
+      en: 'Detailed ability numbers were refreshed for 77 champions, base stats for 10, mana for 4 and two ability names. Traits were refreshed for 29 (11 descriptions), items for 25 plus one new item, and 7 of the featured augments. Source: the public TFT Academy asset API (no key), because Community Dragon does not serve Set 19 yet — its latest feed is Set 18 on patch 16.24. Arabic, Japanese, editorial names and comps are unchanged.',
+      ja: '77チャンピオンのアビリティ数値、10体の基本ステータス、4体のマナ、2つのアビリティ名を更新。特性は29件（説明11件）、アイテムは25件と新規1件、注目オーグメントは7件を更新しました。出典はTFT Academyの公開アセットAPI（キー不要）。Community Dragonはまだセット19を配信しておらず、最新フィードはセット18・パッチ16.24です。アラビア語・日本語・編集名・構成はそのままです。',
+    },
+  },
   {
     date: '2026-12-17',
     tag: 'comps',

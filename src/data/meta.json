@@ -6,10 +6,11 @@
     "ja": "プリズマティック・ツアー"
   },
   "patch": "19.2",
+  "fetched": "2026-12-17",
   "updated": {
     "ar": "باتش 19.2 — أول باتش توازن لـ Prismatic Tour",
     "en": "Patch 19.2 — first balance patch for Prismatic Tour",
     "ja": "パッチ19.2 — Prismatic Tour初のバランスパッチ"
   },
-  "source": "https://raw.communitydragon.org/latest/cdragon/tft/ar_ae.json"
+  "source": "https://tftacademy.com/api/assets (public, no key)"
 }

@@ -1,0 +1,15 @@
+{
+  "source": "communitydragon",
+  "patch": "16.24",
+  "gameVersion": "16.24.8469498",
+  "setNumber": 18,
+  "siteSet": 19,
+  "matched": false,
+  "fetchedAt": "2026-12-17T12:23:43.132Z",
+  "counts": {
+    "champions": 91,
+    "traits": 36,
+    "items": 772,
+    "augments": 594
+  }
+}

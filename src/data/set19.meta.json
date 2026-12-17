@@ -5,10 +5,12 @@
   "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
   "fetched": "2026-12-17",
   "augmentSummary": {
-    "total": 352,
-    "silver": 96,
-    "gold": 138,
-    "prismatic": 118,
+    "total": 361,
+    "silver": 97,
+    "gold": 143,
+    "prismatic": 121,
     "hero": 7
-  }
+  },
+  "dataSource": "https://tftacademy.com/api/assets (public, no key)",
+  "dataUpdated": "2026-12-15 00:28:29.346Z"
 }
