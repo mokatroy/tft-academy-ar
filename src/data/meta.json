@@ -5,11 +5,11 @@
     "en": "Prismatic Tour",
     "ja": "プリズマティック・ツアー"
   },
-  "patch": "19.1",
+  "patch": "19.2",
   "updated": {
-    "ar": "باتش 19.1 — بيانات Prismatic Tour (أبطال، خواص، عناصر)",
-    "en": "Patch 19.1 — Prismatic Tour data (champs, traits, items)",
-    "ja": "パッチ19.1 — Prismatic Tourデータ（チャンピオン・特性・アイテム）"
+    "ar": "باتش 19.2 — أول باتش توازن لـ Prismatic Tour",
+    "en": "Patch 19.2 — first balance patch for Prismatic Tour",
+    "ja": "パッチ19.2 — Prismatic Tour初のバランスパッチ"
   },
   "source": "https://raw.communitydragon.org/latest/cdragon/tft/ar_ae.json"
 }
